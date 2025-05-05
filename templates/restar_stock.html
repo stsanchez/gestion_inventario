@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Restar Stock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+</head>
+<body>
+    <div class="container">
+
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='img/logo_disbyte.png') }}" alt="Logo Grupo Disbyte" class="logo">
+        </div>
+    <h1>Restar Stock</h1>
+    <form method="POST">
+        <label for="producto">Producto:</label>
+        <select name="producto" id="producto" required>
+            {% for producto in productos %}
+            <option value="{{ producto }}">{{ producto }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="cantidad">Cantidad a restar:</label>
+        <input type="number" name="cantidad" id="cantidad" min="1" required>
+
+        <button type="submit">Actualizar Stock</button>
+    </form>
+    <a href="/">Volver al inventario</a>
+</div>
+</body>
+</html>

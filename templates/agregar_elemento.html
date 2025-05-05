@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Nuevo Producto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+</head>
+<body>
+    <div class="container">
+
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='img/logo_disbyte.png') }}" alt="Logo Grupo Disbyte" class="logo">
+        </div>
+    <h1>Agregar Nuevo Producto</h1>
+    <form method="POST">
+        <label for="producto">Nombre del producto:</label>
+        <input type="text" name="producto" id="producto" required>
+
+        <label for="cantidad">Cantidad inicial:</label>
+        <input type="number" name="cantidad" id="cantidad" min="0" required>
+
+        <button type="submit">Agregar al Inventario</button>
+    </form>
+    <a href="/">Volver al inventario</a>
+</div>
+</body>
+</html>

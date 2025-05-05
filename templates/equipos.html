@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='img/logo_disbyte.png') }}" alt="Logo Grupo Disbyte" class="logo">
+        </div>
+
+        <h1>LISTADO DE EQUIPOS</h1>
+
+        <div class="buttons">
+            <a href="{{ url_for('mostrar_inventario') }}"><button class="btn btn-blue">Volver al Inventario</button></a>
+        </div>
+        <div class="estado-resumen">
+            <h3>Resumen de Estados</h3>
+            <ul>
+                <li><strong>Operativos:</strong> {{ resumen['OPERATIVO'] if 'OPERATIVO' in resumen else 0 }}</li>
+                <li><strong>En Stock:</strong> {{ resumen['EN STOCK'] if 'EN STOCK' in resumen else 0 }}</li>
+                <li><strong>En Revisión:</strong> {{ resumen['EN REVISION'] if 'EN REVISION' in resumen else 0 }}</li>
+                <li><strong>Para Préstamo:</strong> {{ resumen['PARA PRESTAMO'] if 'PARA PRESTAMO' in resumen else 0 }}</li>
+                <li><strong>Scrap:</strong> {{ resumen['SCRAP'] if 'SCRAP' in resumen else 0 }}</li>
+            </ul>
+        </div>
+        
+
+        <table class="inventory-table">
+            <thead>
+                <tr>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Estado</th>
+                    <th>Etiqueta</th>
+                    <th>Serial Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in equipos %}
+                <tr>
+                    <td>{{ item[1] }}</td>
+                    <td>{{ item[2] }}</td>
+                    <td>{{ item[3] }}</td>
+                    <td>{{ item[4] }}</td>
+                    <td>{{ item[6] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

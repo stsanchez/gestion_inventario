@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='img/logo_disbyte.png') }}" alt="Logo Grupo Disbyte" class="logo">
+        </div>
+
+        <h1>STOCK SOPORTE</h1>
+
+        <div class="buttons">
+            <a href="{{ url_for('sumar_stock') }}"><button class="btn btn-green">Agregar Stock</button></a>
+            <a href="{{ url_for('restar_stock') }}"><button class="btn btn-red">Restar Stock</button></a>
+            <a href="{{ url_for('agregar_elemento') }}"><button class="btn btn-blue">Agregar Elemento</button></a>
+        </div>
+
+        <table class="inventory-table">
+            <thead>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in inventario %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td>{{ item[1] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
